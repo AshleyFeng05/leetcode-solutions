@@ -15,13 +15,13 @@ class Solution {
         if (s.length() != t.length()) {
             return false;
         }
-        Map<Character, Integer> seen = new HashMap<>();
-        for(int i = 0; i < s.length(); i++) {
-            seen.put(s.charAt(i), seen.getOrDefault(s.charAt(i), 0) + 1);
+        Map<Character, Integer> count = new HashMap<>();
+        for (int i = 0; i < s.length(); i++) {
+            count.put(s.charAt(i), count.getOrDefault(s.charAt(i), 0) + 1);
+            count.put(t.charAt(i), count.getOrDefault(t.charAt(i), 0) - 1);
         }
-        for(int j = 0; j < t.length(); j++) {
-            seen.put(t.charAt(j), seen.getOrDefault(t.charAt(j), 0) - 1);
-            if (seen.get(t.charAt(j)) < 0) {
+        for (char c : count.keySet()) {
+            if (count.get(c) != 0) {
                 return false;
             }
         }
@@ -47,16 +47,13 @@ class Solution {
 }
 // @lc code=end
 
-
-
 /*
-// @lcpr case=start
-// "anagram"\n"nagaram"\n
-// @lcpr case=end
-
-// @lcpr case=start
-// "rat"\n"car"\n
-// @lcpr case=end
-
+ * // @lcpr case=start
+ * // "anagram"\n"nagaram"\n
+ * // @lcpr case=end
+ * 
+ * // @lcpr case=start
+ * // "rat"\n"car"\n
+ * // @lcpr case=end
+ * 
  */
-
